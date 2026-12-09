@@ -13,6 +13,10 @@ Route::get('/', [IndexController::class, 'homepage'])->name('homepage');
 
 
 //Admin Category
-Route::get('admin/addcategory', [CategoryController::class, 'addcategory'])->name('addcategory');
-Route::get('admin/categorylist', [CategoryController::class, 'categorylist'])->name('categorylist');
-Route::post('admin/storecategory', [CategoryController::class, 'storecategory'])->name('storecategory');
+Route::get('/admin/addcategory', [CategoryController::class, 'addcategory'])->name('addcategory');
+Route::get('/admin/categorylist', [CategoryController::class, 'categorylist'])->name('categorylist');
+Route::post('/admin/storecategory', [CategoryController::class, 'storecategory'])->name('storecategory');
+
+Route::get('/admin/editcategory/{id}', [CategoryController::class, 'editcategory'])->name('edditcategory');
+Route::post('/admin/updatecategory/{id}', [CategoryController::class, 'updatecategory'])->name('updatecategory');
+Route::delete('/admin/deletecategory/{id}', [CategoryController::class, 'deletecategory'])->name('deletecategory');

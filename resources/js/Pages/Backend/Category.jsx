@@ -1,5 +1,5 @@
 ﻿import React, { useMemo, useState } from "react";
-import { Link, usePage } from "@inertiajs/react";
+import { Link, router, usePage } from "@inertiajs/react";
 
 // import { MOCK_CATEGORIES } from "../mockData.js";
 import { toast } from "react-toastify";
@@ -88,8 +88,19 @@ function CategoryToolbar({
 }
 
 function CategoryActions({ category }) {
-    const handleDelete = () =>
-        toast.success("Category deleted successfully (mock)");
+    const deleteCategory = (id) => {
+        if (confirm("Are you sure you want to delete this category?")) {
+            router.delete(`/admin/deletecategory/${id}`, {
+                onSuccess: () => {
+                    toast.success("Category deleted successfully");
+                },
+                onError: () => {
+                    toast.error("Failed to delete category");
+                },
+            });
+        }
+    };
+
     return (
         <div className="dropdown">
             <a
@@ -100,23 +111,22 @@ function CategoryActions({ category }) {
             >
                 <i className="bi bi-three-dots-vertical fs-5"></i>
             </a>
+
             <ul className="dropdown-menu">
                 <li>
-                    <a
+                    <button
+                        type="button"
                         className="dropdown-item"
-                        href="#!"
-                        onClick={(e) => {
-                            e.preventDefault();
-                            handleDelete();
-                        }}
+                        onClick={() => deleteCategory(category.id)}
                     >
-                        <i className="bi bi-trash me-3"></i> Delete{" "}
-                    </a>
+                        <i className="bi bi-trash me-3"></i>
+                        Delete
+                    </button>
                 </li>
                 <li>
                     <Link
                         className="dropdown-item"
-                        href={`/dashboard/categories/edit/${category.id}`}
+                        href={`/admin/editcategory/${category.id}`}
                     >
                         <i className="bi bi-pencil-square me-3"></i> Edit{" "}
                     </Link>
