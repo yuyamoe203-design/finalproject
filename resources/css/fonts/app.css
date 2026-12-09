@@ -1,0 +1,124 @@
+@import "tailwindcss";
+@import "bootstrap/dist/css/bootstrap.min.css";
+
+body {
+    margin: 0;
+    background: #fff;
+}
+a {
+    text-decoration: none;
+}
+
+/* Admin layout fixes (mock) */
+.admin-layout .main-wrapper {
+    min-height: 100vh;
+}
+@media (min-width: 1200px) {
+    .admin-layout .main-wrapper {
+        margin-left: 280px;
+    }
+    .admin-layout .navbar-glass {
+        left: 280px;
+        width: calc(100% - 280px);
+    }
+}
+.admin-layout .main-wrapper {
+    padding-top: 72px;
+}
+.admin-layout .navbar-glass {
+    background: #fff;
+    border-bottom: 1px solid #ecf0ef;
+    min-height: 72px;
+}
+.admin-layout .navbar-vertical-nav {
+    width: 280px;
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    border-right: 1px solid #ecf0ef;
+    background: #fff;
+    overflow-y: auto;
+    z-index: 1030;
+}
+.admin-layout .navbar-vertical-nav.offcanvas {
+    position: fixed;
+}
+.admin-layout .navbar-vertical .nav-link {
+    padding: 0.5rem 1rem;
+    color: #5c6c75;
+}
+.admin-layout .navbar-vertical .nav-link.active,
+.admin-layout .navbar-vertical .nav-link:hover {
+    color: #0aad0a;
+}
+.admin-layout .nav-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    color: #889397;
+    padding: 0 1rem;
+}
+.admin-layout .main-content-wrapper {
+    padding: 0;
+}
+.admin-layout .avatar-md {
+    width: 40px;
+    height: 40px;
+}
+.admin-layout .avatar-xs {
+    width: 32px;
+    height: 32px;
+}
+
+.card-lg {
+    border-radius: 0.5rem;
+}
+.table-centered td,
+.table-centered th {
+    vertical-align: middle;
+}
+.icon-shape {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+.icon-md {
+    width: 40px;
+    height: 40px;
+}
+.icon-xl {
+    width: 64px;
+    height: 64px;
+}
+.icon-xxl {
+    width: 80px;
+    height: 80px;
+}
+.icon-xxxl {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+}
+.slick-prev,
+.slick-next {
+    z-index: 2;
+    width: 32px;
+    height: 32px;
+}
+.slick-prev {
+    left: -10px;
+}
+.slick-next {
+    right: -10px;
+}
+.slick-prev:before,
+.slick-next:before {
+    color: #5c6c75;
+    font-size: 28px;
+}
+.hero-slider .slick-dots {
+    bottom: 15px;
+}
+.dropdown-menu {
+    z-index: 1055;
+}
