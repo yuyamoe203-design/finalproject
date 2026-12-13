@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\IndexController;
+use App\Http\Controllers\ProductController;
 use Illuminate\Support\Facades\Route;
 
 // Route::get('/', function () {
@@ -20,3 +21,8 @@ Route::post('/admin/storecategory', [CategoryController::class, 'storecategory']
 Route::get('/admin/editcategory/{id}', [CategoryController::class, 'editcategory'])->name('edditcategory');
 Route::post('/admin/updatecategory/{id}', [CategoryController::class, 'updatecategory'])->name('updatecategory');
 Route::delete('/admin/deletecategory/{id}', [CategoryController::class, 'deletecategory'])->name('deletecategory');
+
+
+//product
+Route::get('/admin/addproduct', [ProductController::class, 'addproduct'])->name('addproduct');
+Route::post('/admin/storeproduct', [ProductController::class, 'storeproduct'])->name('storeproduct');
