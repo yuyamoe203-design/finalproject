@@ -1,8 +1,6 @@
 import { useState } from "react";
-import { useNavigate, useParams } from "react-router-dom";
 import BackendLayout from "./layouts/BackendLayout.jsx";
 import { Link, usePage, router } from "@inertiajs/react";
-import { toast } from "react-toastify";
 
 export default function EditProduct() {
     const { product, category } = usePage().props;

@@ -41,6 +41,27 @@ function Pagination({ paginator }) {
         </div>
     );
 }
+const getFirstImage = (rawImage) => {
+    if (!rawImage) return "";
+    if (Array.isArray(rawImage)) return rawImage[0] || "";
+    if (typeof rawImage === "string") {
+        try {
+            const parsed = JSON.parse(rawImage);
+            if (Array.isArray(parsed)) return parsed[0] || "";
+            return typeof parsed === "string" ? parsed : "";
+        } catch {
+            return rawImage;
+        }
+    }
+    return "";
+};
+
+const toStorageUrl = (img) => {
+    const clean = String(img || "")
+        .trim()
+        .replace(/^\/?(public\/)?storage\//, "");
+    return clean ? `/storage/${clean}` : "/images/placeholder-img.jpg";
+};
 
 function ProductToolbar({
     search,
@@ -90,13 +111,13 @@ function ProductToolbar({
 
 function ProductActions({ product }) {
     const deleteProduct = (id) => {
-        if (confirm("Are you sure you want to delete this category?")) {
+        if (confirm("Are you sure you want to delete this product?")) {
             router.delete(`/admin/deleteproduct/${id}`, {
                 onSuccess: () => {
-                    toast.success("Category deleted successfully");
+                    toast.success("Product deleted successfully");
                 },
                 onError: () => {
-                    toast.error("Failed to delete category");
+                    toast.error("Failed to delete product");
                 },
             });
         }
@@ -169,11 +190,9 @@ function ProductTable({ products }) {
                     </thead>
                     <tbody>
                         {(products || []).map((product) => {
-                            let img = "";
-                            try {
-                                img =
-                                    JSON.parse(product.image || "[]")[0] || "";
-                            } catch {}
+                            const img = getFirstImage(product.image);
+                            const imgSrc = toStorageUrl(img);
+
                             return (
                                 <tr key={product.id}>
                                     <td>
@@ -181,7 +200,7 @@ function ProductTable({ products }) {
                                             <input
                                                 className="form-check-input"
                                                 type="checkbox"
-                                                value=""
+                                                value={product.id}
                                                 id={`p-${product.id}`}
                                             />
                                             <label
@@ -196,9 +215,15 @@ function ProductTable({ products }) {
                                             onClick={(e) => e.preventDefault()}
                                         >
                                             <img
-                                                src={`/images/products/${img}`}
-                                                alt=""
+                                                src={imgSrc}
+                                                alt={product.name || "Product"}
                                                 className="icon-shape icon-md"
+                                                onError={(e) => {
+                                                    e.currentTarget.onerror =
+                                                        null;
+                                                    e.currentTarget.src =
+                                                        "/images/placeholder-img.jpg";
+                                                }}
                                             />
                                         </a>
                                     </td>
@@ -275,7 +300,7 @@ export default function Products() {
                                         <ol className="breadcrumb mb-0">
                                             <li className="breadcrumb-item">
                                                 <Link
-                                                    href="/dashboard"
+                                                    href="/admin/dashboard"
                                                     className="text-inherit"
                                                 >
                                                     Dashboard

@@ -156,8 +156,8 @@ export default function BackendLayout({ children }) {
                             >
                                 <li className="nav-item">
                                     <Link
-                                        className={`nav-link ${p === "/dashboard" ? "active" : ""}`}
-                                        href="/dashboard"
+                                        className={`nav-link ${p === "/admin/dashboard" ? "active" : ""}`}
+                                        href="/admin/dashboard"
                                     >
                                         <div className="d-flex align-items-center">
                                             <span className="nav-link-icon">
@@ -176,8 +176,8 @@ export default function BackendLayout({ children }) {
                                 </li>
                                 <li className="nav-item">
                                     <Link
-                                        className={`nav-link ${isActive("/dashboard/products") ? "active" : ""}`}
-                                        href="/dashboard/products"
+                                        className={`nav-link ${isActive("/admin/productlist") ? "active" : ""}`}
+                                        href="/admin/productlist"
                                     >
                                         <div className="d-flex align-items-center">
                                             <span className="nav-link-icon">
@@ -191,8 +191,8 @@ export default function BackendLayout({ children }) {
                                 </li>
                                 <li className="nav-item">
                                     <Link
-                                        className={`nav-link ${isActive("/dashboard/categories") ? "active" : ""}`}
-                                        href="/dashboard/categories"
+                                        className={`nav-link ${isActive("/admin/categorylist") ? "active" : ""}`}
+                                        href="/admin/categorylist"
                                     >
                                         <div className="d-flex align-items-center">
                                             <span className="nav-link-icon">
@@ -328,8 +328,8 @@ export default function BackendLayout({ children }) {
                                 </li>
                                 <li className="nav-item">
                                     <Link
-                                        className={`nav-link ${isActive("/dashboard/products") ? "active" : ""}`}
-                                        href="/dashboard/products"
+                                        className={`nav-link ${isActive("/admin/productlist") ? "active" : ""}`}
+                                        href="/admin/productlist"
                                     >
                                         <div className="d-flex align-items-center">
                                             <span className="nav-link-icon">
@@ -343,8 +343,8 @@ export default function BackendLayout({ children }) {
                                 </li>
                                 <li className="nav-item">
                                     <Link
-                                        className={`nav-link ${isActive("/dashboard/categories") ? "active" : ""}`}
-                                        href="/dashboard/categories"
+                                        className={`nav-link ${isActive("/admin/categorylist") ? "active" : ""}`}
+                                        href="/admin/categorylist"
                                     >
                                         <div className="d-flex align-items-center">
                                             <span className="nav-link-icon">

@@ -1,6 +1,15 @@
 @import "tailwindcss";
 @import "bootstrap/dist/css/bootstrap.min.css";
 
+@theme {
+    --color-brand: #1d4ed8;
+    --color-brand-strong: #1e40af;
+    --color-brand-medium: #93c5fd;
+    --color-heading: #111827;
+    --color-body: #6b7280;
+    --color-default-medium: #d1d5db;
+    --radius-base: 0.5rem;
+}
 body {
     margin: 0;
     background: #fff;

@@ -53,7 +53,7 @@ export default function AddProduct() {
                                 <ol className="mb-0 breadcrumb">
                                     <li className="breadcrumb-item">
                                         <Link
-                                            href="/dashboard"
+                                            href="/admin/dashboard"
                                             className="text-inherit"
                                         >
                                             Dashboard
@@ -61,7 +61,7 @@ export default function AddProduct() {
                                     </li>
                                     <li className="breadcrumb-item">
                                         <Link
-                                            href="/dashboard/products"
+                                            href="/admin/productlist"
                                             className="text-inherit"
                                         >
                                             Products
@@ -78,7 +78,7 @@ export default function AddProduct() {
                         </div>
                         <div>
                             <Link
-                                href="/dashboard/products"
+                                href="/admin/productlist"
                                 className="btn btn-light"
                             >
                                 Back to Product

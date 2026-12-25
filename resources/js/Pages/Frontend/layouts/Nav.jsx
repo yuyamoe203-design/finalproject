@@ -1,22 +1,38 @@
-import { Link } from "@inertiajs/react";
+import { Link, usePage } from "@inertiajs/react";
 import { useEffect, useState } from "react";
-import { MOCK_CATEGORIES } from "../../mockData";
 
 export default function Nav() {
-    const [categories] = useState(MOCK_CATEGORIES.filter((c) => c.status));
-    const [cart, setCart] = useState([]);
+    const { props } = usePage();
+
+    const rawCategories = props.categories ?? props.category;
+    const categories = Array.isArray(rawCategories)
+        ? rawCategories
+        : Array.isArray(rawCategories?.data)
+          ? rawCategories.data
+          : [];
+
+    const [cart, setCart] = useState(() =>
+        Array.isArray(props.cartList) ? props.cartList : [],
+    );
     const [search, setSearch] = useState("");
     const cartCount = cart.length;
+    const wishlistCount = props.wishlistCount ?? 2;
+
     useEffect(() => {
-        const h = (e) => setCart([e.detail?.cartList || []]);
+        const h = (e) => {
+            const nextList = e.detail?.cartList;
+            setCart(Array.isArray(nextList) ? nextList : []);
+        };
         window.addEventListener("cart-updated", h);
         return () => window.removeEventListener("cart-updated", h);
     }, []);
+
     const filtered = search.trim()
         ? categories.filter((c) =>
               c.name.toLowerCase().includes(search.toLowerCase()),
           )
         : [];
+
     return (
         <div>
             <div className="border-bottom pb-3">
@@ -26,7 +42,7 @@ export default function Nav() {
                             <div className="col-lg-3">
                                 <Link
                                     className="navbar-brand d-flex align-items-center gap-2"
-                                    to="/"
+                                    href="/"
                                 >
                                     <img
                                         src="/images/yha_logo.png"
@@ -51,10 +67,10 @@ export default function Nav() {
                                         style={{ zIndex: 50 }}
                                     >
                                         {filtered.length ? (
-                                            filtered.map((c) => (
+                                            filtered.map((c, idx) => (
                                                 <Link
-                                                    key={c.slug}
-                                                    to={`/category/${c.slug}`}
+                                                    key={c.id ?? c.slug ?? idx}
+                                                    href={`/category/${c.slug}`}
                                                     className="list-group-item list-group-item-action"
                                                     onClick={() =>
                                                         setSearch("")
@@ -74,19 +90,19 @@ export default function Nav() {
                             <div className="col-lg-4 text-end">
                                 <div className="d-inline-flex align-items-center gap-3">
                                     <Link
-                                        to="/profile/wishlist"
+                                        href="/profile/wishlist"
                                         className="text-muted position-relative"
                                     >
                                         <i className="bi bi-heart fs-5"></i>
                                         <span className="position-absolute top-0 inset-inline-start: calc(var(--spacing) * 100) translate-middle badge rounded-pill main-theme">
-                                            2
+                                            {wishlistCount}
                                         </span>
                                     </Link>
-                                    <Link to="/profile" className="text-muted">
+                                    <Link href="/login" className="text-muted">
                                         <i className="bi bi-person fs-5"></i>
                                     </Link>
                                     <Link
-                                        to="/checkout"
+                                        href="/checkout"
                                         className="text-muted position-relative"
                                     >
                                         <i className="bi bi-bag fs-5"></i>
@@ -126,22 +142,30 @@ export default function Nav() {
                                         Categories
                                     </h6>
                                 </li>
-                                {categories.map((c) => (
-                                    <li key={c.slug}>
-                                        <Link
-                                            className="dropdown-item"
-                                            to={`/category/${c.slug}`}
-                                        >
-                                            <i className="bi bi-tag me-2 text-muted"></i>
-                                            {c.name}
-                                        </Link>
+                                {categories.length ? (
+                                    categories.map((c, idx) => (
+                                        <li key={c.id ?? c.slug ?? idx}>
+                                            <Link
+                                                className="dropdown-item"
+                                                href={`/categorypage/${c.slug}`}
+                                            >
+                                                <i className="bi bi-tag me-2 text-muted"></i>
+                                                {c.name}
+                                            </Link>
+                                        </li>
+                                    ))
+                                ) : (
+                                    <li>
+                                        <span className="dropdown-item-text text-muted small">
+                                            No categories
+                                        </span>
                                     </li>
-                                ))}
+                                )}
                             </ul>
                         </div>
                         <ul className="navbar-nav flex-row gap-3">
                             <li className="nav-item">
-                                <Link className="nav-link" to="/">
+                                <Link className="nav-link" href="/">
                                     Home
                                 </Link>
                             </li>
@@ -161,7 +185,10 @@ export default function Nav() {
                                 </a>
                             </li>
                             <li className="nav-item">
-                                <Link className="nav-link" to="/dashboard">
+                                <Link
+                                    className="nav-link"
+                                    href="/admin/dashboard"
+                                >
                                     Dashboard
                                 </Link>
                             </li>

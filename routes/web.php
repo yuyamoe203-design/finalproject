@@ -1,9 +1,12 @@
 <?php
 
-use App\Http\Controllers\AuthController;
+use App\Http\Controllers\admin\CustomerController;
+use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\IndexController;
 use App\Http\Controllers\ProductController;
+use App\Http\Controllers\WishlistController;
 use Illuminate\Support\Facades\Route;
 
 // Route::get('/', function () {
@@ -12,8 +15,20 @@ use Illuminate\Support\Facades\Route;
 
 // HOme page
 Route::get('/', [IndexController::class, 'homepage'])->name('homepage');
+Route::get('/productdetail/{id}', [IndexController::class, 'productdetail'])->name('productdetail');
+
+Route::get('/categorypage/{slug}', [IndexController::class, 'categorypage'])->name('categorypage');
+
+// wishlist
+Route::get('/profile/wishlist', [WishlistController::class, 'wishlist'])->name('wishlist');
+//useraddress
+Route::get('profile/useraddress', [WishlistController::class, 'useraddress'])->name('useraddress');
+//profileorder
+Route::get('/profile/order', [WishlistController::class, 'profileorder'])->name('profileorder');
 
 
+//admin dashboard
+Route::get('admin/dashboard', [CustomerController::class, 'dashboard'])->name('dashboard');
 //Admin Category
 Route::get('/admin/addcategory', [CategoryController::class, 'addcategory'])->name('addcategory');
 Route::get('/admin/categorylist', [CategoryController::class, 'categorylist'])->name('categorylist');
@@ -33,9 +48,20 @@ Route::get('/admin/editproduct/{id}', [ProductController::class, 'productedit'])
 Route::post('/admin/updateproduct/{id}', [ProductController::class, 'updateproduct'])->name('updateproduct');
 Route::delete('/admin/deleteproduct/{id}', [ProductController::class, 'deleteproduct'])->name('deleteproduct');
 
+// userlist
+Route::get('/admin/userlist', [CustomerController::class, 'customerlist'])->name('customerlist');
 
 
-//login
 
-Route::get('/register', [AuthController::class, 'register'])->name('register');
-Route::get('/login', [AuthController::class, 'login'])->name('login');
+//login and register
+
+Route::get('/login', [LoginController::class, 'login'])->name('login');
+
+
+Route::post('/login', [LoginController::class, 'logindata'])->name('logindata');
+
+Route::get('/register', [RegisterController::class, 'create'])->name('register');
+Route::post('/register', [RegisterController::class, 'store']);
+
+Route::get('/register/verify', [RegisterController::class, 'showVerify'])->name('register.verify');
+Route::post('/register/verify', [RegisterController::class, 'verifyCode'])->name('register.verify.post');

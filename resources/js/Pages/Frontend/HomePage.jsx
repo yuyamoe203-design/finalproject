@@ -1,3 +1,4 @@
+import { usePage } from "@inertiajs/react";
 import { MOCK_CATEGORIES, MOCK_PRODUCTS } from "../mockData";
 import Category from "./Category";
 import CategoryPage from "./Category";
@@ -8,15 +9,14 @@ import PopularProduct from "./PopularProduct";
 import ProductPage from "./ProductPage";
 
 export default function HomePage() {
-    const categories = MOCK_CATEGORIES.filter((c) => c.status);
-    const products = MOCK_PRODUCTS.slice(0, 5);
+    const { product, category } = usePage();
     return (
         <div>
             <Nav />
             <HeroSlider />
-            <Category categories={categories} />
+            <Category category={category} />
 
-            <PopularProduct products={products} />
+            <PopularProduct product={product} />
 
             <Footer />
         </div>
